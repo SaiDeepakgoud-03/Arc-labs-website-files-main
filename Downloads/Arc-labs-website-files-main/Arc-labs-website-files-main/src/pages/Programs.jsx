@@ -3119,7 +3119,7 @@ function DetailPanel({ tech, onClose }) {
               className="btn btn-primary"
               onClick={() => setShowLead(true)}
             >
-              Register Interest
+              Download Curriculum
             </button>
           </div>
         </div>

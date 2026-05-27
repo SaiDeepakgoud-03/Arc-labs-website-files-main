@@ -302,9 +302,9 @@ function StatsBand() {
 function ProductsPreview() {
 const PRODUCTS = [
   {
-    image: "/images/products/basic-kit.jpg",
-    label: "BASIC",
-    name: "ARC Labs IoT Basic Kit",
+    image: "/images/products/essential-kit.jpg",
+    label: "ESSENTIAL",
+    name: "ARC Labs IoT Essential Kit",
     desc: "Affordable starter kit with Arduino UNO & ESP32 for beginners learning IoT and embedded systems.",
     tags: ["Arduino UNO", "ESP32", "Beginner"],
   },
@@ -357,7 +357,7 @@ const PRODUCTS = [
     width: "88%",
     height: "88%",
     objectFit: "contain",
-    transform: p.label === "BASIC"
+    transform: p.label === "ESSENTIAL"
       ? "perspective(1200px) rotateX(6deg) rotateY(-8deg)"
       : "none",
     transition: "0.4s ease",

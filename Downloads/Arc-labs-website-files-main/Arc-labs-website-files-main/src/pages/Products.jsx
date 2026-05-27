@@ -64,34 +64,7 @@ const pageStyles = `
 .kit-photo-wrap{width:min(560px,82vw);aspect-ratio:16/9;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:linear-gradient(135deg,rgba(var(--kit-glow),.18),rgba(255,255,255,.04)),var(--surface);box-shadow:0 28px 60px rgba(0,0,0,.36),inset 0 0 0 1px rgba(255,255,255,.06);position:relative;overflow:hidden;animation:kitDrop .72s cubic-bezier(.18,.89,.32,1.22) both;transform-origin:center}
 .kit-photo-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);transform:translateX(-120%);animation:kitShine 1.4s ease .65s both}
 .kit-photo{width:100%;height:100%;object-fit:cover;display:block}
-.kit-parts-layer{position:absolute;inset:0;pointer-events:none}
-.kit-chip{position:absolute;left:var(--land-x);top:var(--land-y);width:var(--part-w,54px);height:var(--part-h,42px);border-radius:9px;background:linear-gradient(135deg,rgba(13,21,32,.96),rgba(30,41,59,.92));border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 20px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.05);backdrop-filter:blur(8px);animation:componentFall 2.2s cubic-bezier(.16,.72,.2,1) both;animation-delay:var(--fall-delay);display:flex;align-items:center;justify-content:center}
-.kit-chip.sensor{border-color:rgba(var(--kit-glow),.38);background:linear-gradient(135deg,rgba(var(--kit-glow),.2),rgba(14,20,30,.92))}
-.kit-chip.output{background:linear-gradient(135deg,rgba(var(--kit-glow),.32),rgba(255,255,255,.08))}
-.part-board{position:absolute;inset:6px;border-radius:6px;background:rgba(255,255,255,.055);border:1px dashed rgba(255,255,255,.12)}
-.part-pin{position:absolute;width:3px;height:6px;border-radius:2px;background:rgba(255,255,255,.5)}
-.part-pin.p1{left:8px;top:-3px}.part-pin.p2{left:16px;top:-3px}.part-pin.p3{right:16px;bottom:-3px}.part-pin.p4{right:8px;bottom:-3px}
-.part-symbol{position:relative;z-index:2;width:24px;height:24px;color:var(--kit-color);display:flex;align-items:center;justify-content:center}
-.part-label{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:.5rem;font-weight:700;line-height:1;white-space:nowrap;color:var(--text-2);background:rgba(7,10,16,.76);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:3px 6px}
-.part-symbol.temp::before{content:'';width:6px;height:16px;border:2px solid currentColor;border-radius:6px 6px 3px 3px}
-.part-symbol.temp::after{content:'';position:absolute;bottom:1px;width:12px;height:12px;border-radius:50%;background:currentColor}
-.part-symbol.distance::before{content:'';width:22px;height:12px;border:2px solid currentColor;border-radius:999px}
-.part-symbol.distance::after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:10px 0 0 currentColor}
-.part-symbol.light::before{content:'';width:14px;height:14px;border:2px solid currentColor;border-radius:50%;box-shadow:0 0 12px currentColor}
-.part-symbol.light::after{content:'';position:absolute;width:2px;height:24px;background:currentColor;transform:rotate(45deg);box-shadow:8px -8px 0 -1px currentColor,-8px 8px 0 -1px currentColor}
-.part-symbol.gas::before{content:'';width:19px;height:19px;border:2px solid currentColor;border-radius:50%}
-.part-symbol.gas::after{content:'';position:absolute;width:4px;height:4px;border-radius:50%;background:currentColor;box-shadow:-6px -4px 0 currentColor,7px 4px 0 currentColor}
-.part-symbol.touch::before{content:'';width:18px;height:18px;border:2px solid currentColor;border-radius:50%}
-.part-symbol.touch::after{content:'';position:absolute;width:8px;height:8px;border-radius:50%;background:currentColor}
-.part-symbol.motion::before{content:'';width:18px;height:10px;border:2px solid currentColor;border-radius:10px 10px 2px 2px}
-.part-symbol.motion::after{content:'';position:absolute;bottom:2px;width:2px;height:10px;background:currentColor;box-shadow:-6px 0 0 currentColor,6px 0 0 currentColor}
-.part-symbol.display::before{content:'';width:22px;height:15px;border:2px solid currentColor;border-radius:3px}
-.part-symbol.display::after{content:'';position:absolute;bottom:1px;width:12px;height:2px;background:currentColor}
-.part-symbol.relay::before{content:'';width:20px;height:14px;border:2px solid currentColor;border-radius:3px}
-.part-symbol.relay::after{content:'';position:absolute;width:14px;height:2px;background:currentColor;transform:rotate(-22deg)}
-.part-symbol.controller::before{content:'';width:22px;height:18px;border:2px solid currentColor;border-radius:3px;background:rgba(var(--kit-glow),.14)}
-.part-symbol.controller::after{content:'';position:absolute;width:2px;height:24px;background:currentColor;box-shadow:-8px 0 0 currentColor,8px 0 0 currentColor}
-.part-symbol.default::before{content:'';width:18px;height:18px;border:2px solid currentColor;border-radius:4px;transform:rotate(45deg)}
+
 @keyframes kitDrop{0%{opacity:0;transform:translateY(-260px) rotate(-4deg) scale(.9)}72%{opacity:1;transform:translateY(12px) rotate(1deg) scale(1.02)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
 @keyframes kitShine{to{transform:translateX(120%)}}
 @keyframes componentFall{0%{opacity:0;transform:translate3d(var(--fall-x),-360px,0) rotate(var(--fall-rot)) scale(.78)}58%{opacity:1;transform:translate3d(calc(var(--fall-x) * .24),-38px,0) rotate(calc(var(--fall-rot) * .35)) scale(.96)}82%{opacity:1;transform:translate3d(0,10px,0) rotate(2deg) scale(1.03)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0) scale(1)}}
@@ -160,6 +133,9 @@ const pageStyles = `
 .fct{width:100%;border-collapse:separate;border-spacing:0}
 .fct thead tr th{padding:14px 18px;font-family:'Syne',sans-serif;font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;border-bottom:2px solid var(--border-2);text-align:center}
 .fct thead tr th:first-child{text-align:left;color:var(--text-3);font-weight:500;font-size:.72rem;text-transform:none;letter-spacing:0}
+.fct thead .th-essential{
+  color:#00ff9d;
+}
 .fct thead .th-lite{color:var(--amber)}
 .fct thead .th-kit{color:var(--accent)}
 .fct thead .th-pro{color:var(--blue)}
@@ -188,7 +164,7 @@ const pageStyles = `
   .kit-caption{left:20px;top:22px;right:20px}
   .kit-board{width:100%;min-height:300px}
   .kit-photo-wrap{width:100%}
-  .kit-chip{font-size:.56rem;padding:6px 7px}
+
   .dd-header{padding:22px 20px 18px}
   .dd-content{padding:20px}
   .dd-cta{padding:16px 20px}
@@ -200,27 +176,27 @@ const pageStyles = `
 /* ─── PRODUCT DATA ──────────────────────────────────────────────── */
 const PRODUCTS = [
   {
-    id: "basic",
-    tier: "TIER 01 · BASIC",
-    name: "ARC LABS IoT Basic Kit",
-    short: "IoT Basic Kit",
+    id: "essential",
+    tier: "TIER 01 · essential",
+    name: "ARC LABS IoT Essential Kit",
+    short: "IoT essential Kit",
     tagline: "Affordable starter kit for basic IoT and embedded learning.",
     price: 10000,
     oldPrice: 13000,
     color: "#22c55e",
     glow: "34,197,94",
-    image: "/images/products/basic-kit.jpg",
-    badge: "BASIC",
+    image: "/images/products/essential-kit.jpg",
+    badge: "ESSENTIAL",
     badgeBg: "rgba(34,197,94,0.12)",
     badgeColor: "#22c55e",
-    overview: "The ARC LABS IoT Basic Kit is designed for absolute beginners who want an affordable introduction to Arduino and ESP32 programming with essential sensors and outputs. Plug-and-play layout with all core peripherals pre-wired.",
+    overview: "The ARC LABS IoT Essential Kit is designed for absolute beginners who want an affordable introduction to Arduino and ESP32 programming with essential sensors and outputs. Plug-and-play layout with all core peripherals pre-wired.",
     controllers: ["Arduino UNO (ATmega328P)", "ESP32 Wi-Fi + Bluetooth"],
     sensors: ["DHT11 — Temperature & Humidity", "HC-SR04 — Ultrasonic Sensor", "LDR — Light Sensor", "IR Obstacle Sensor"],
     display: ["0.96\" OLED Display", "RGB LED", "Active Buzzer"],
     actuators: ["Single Relay Module", "Tactile Push Buttons"],
     connectivity: ["GPIO Headers", "UART / I2C / SPI", "5V & 3.3V Power Rails"],
     includes: [
-      { label: "HW", name: "Basic Kit Board", desc: "Pre-assembled training board" },
+      { label: "HW", name: "essential Kit Board", desc: "Pre-assembled training board" },
       { label: "CD", name: "Sample Codes", desc: "Arduino & ESP32 examples" },
       { label: "MN", name: "User Manual", desc: "Quick start documentation" },
       { label: "SP", name: "Technical Support", desc: "ARC LABS support access" },
@@ -346,39 +322,244 @@ const PRODUCTS = [
 
 /* ─── COMPARISON DATA ──────────────────────────────────────────── */
 const COMPARE_ROWS = [
-  { cat: true, label: "Controllers" },
-  { label: "Arduino UNO", lite: "✓", exp: "✓", pro: "—" },
-  { label: "ESP32", lite: "✓", exp: "✓", pro: "✓" },
-  { label: "STM32", lite: "—", exp: "✓", pro: "—" },
-  { label: "Raspberry Pi Pico/W", lite: "—", exp: "✓", pro: "—" },
-  { label: "Raspberry Pi 4/5", lite: "—", exp: "✓", pro: "✓" },
-  { cat: true, label: "Sensors" },
-  { label: "DHT11 Temp & Humidity", lite: "✓", exp: "✓", pro: "✓" },
-  { label: "Ultrasonic HC-SR04", lite: "✓", exp: "✓", pro: "✓" },
-  { label: "BMP180 Barometric", lite: "—", exp: "✓", pro: "✓" },
-  { label: "INA219 Current/Voltage", lite: "—", exp: "✓", pro: "—" },
-  { label: "MQ-135 Gas & Air Quality", lite: "✓", exp: "—", pro: "✓" },
-  { label: "ADXL345 Accelerometer", lite: "—", exp: "—", pro: "✓" },
-  { label: "LDR Light Sensor", lite: "✓", exp: "—", pro: "✓" },
-  { label: "Touch Sensor", lite: "✓", exp: "—", pro: "✓" },
-  { label: "IR Obstacle Sensor", lite: "✓", exp: "✓", pro: "✓" },
-  { cat: true, label: "Display & Output" },
-  { label: "OLED 0.96\" (I2C)", lite: "✓", exp: "—", pro: "—" },
-  { label: "TFT 1.8\" Color (SPI)", lite: "—", exp: "✓", pro: "✓" },
-  { label: "7-Segment Display", lite: "—", exp: "—", pro: "✓" },
-  { label: "RGB LEDs", lite: "✓", exp: "✓", pro: "✓" },
-  { label: "Active Buzzer", lite: "✓", exp: "✓", pro: "✓" },
-  { cat: true, label: "Connectivity" },
-  { label: "Wi-Fi + Bluetooth (ESP32)", lite: "✓", exp: "✓", pro: "✓" },
-  { label: "LoRa Interface", lite: "—", exp: "✓", pro: "—" },
-  { label: "GSM/4G (SIMCOM)", lite: "—", exp: "✓", pro: "—" },
-  { label: "RS485 Industrial", lite: "—", exp: "✓", pro: "—" },
-  { label: "MCP3008 ADC Expansion", lite: "—", exp: "—", pro: "✓" },
-  { cat: true, label: "Pricing" },
-  { label: "Price (incl. GST)", lite: "₹15,000", exp: "₹20,000", pro: "₹25,000", priceRow: true },
-  { label: "Best For", lite: "Beginners", exp: "All levels", pro: "Advanced" },
-];
 
+  {
+    section: "CONTROLLERS",
+  },
+
+  {
+    label: "Arduino UNO",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "—",
+  },
+
+  {
+    label: "ESP32",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "STM32",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "—",
+  },
+
+  {
+    label: "Raspberry Pi Pico/W",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "—",
+  },
+
+  {
+    label: "Raspberry Pi 4/5",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  // =========================
+
+  {
+    section: "SENSORS",
+  },
+
+  {
+    label: "DHT11 Temp & Humidity",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "Ultrasonic HC-SR04",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "BMP180 Barometric",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "INA219 Current/Voltage",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "—",
+  },
+
+  {
+    label: "Gas Sensor MQ135",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "IR Obstacle Sensor",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "LDR Sensor",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  // =========================
+
+  {
+    section: "DISPLAY & UI",
+  },
+
+  {
+    label: "OLED Display",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "RGB LEDs",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "Push Buttons",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "Buzzer",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  // =========================
+
+  {
+    section: "CONNECTIVITY",
+  },
+
+  {
+    label: "Wi-Fi",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "Bluetooth",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "LoRa",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "GSM / 4G",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "RS485 Industrial",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  // =========================
+
+  {
+    section: "APPLICATIONS",
+  },
+
+  {
+    label: "Beginner IoT Projects",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "Embedded Systems",
+    essential: "✓",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "Industrial IoT",
+    essential: "—",
+    lite: "—",
+    exp: "✓",
+    pro: "✓",
+  },
+
+  {
+    label: "AI + Edge Computing",
+    essential: "—",
+    lite: "—",
+    exp: "—",
+    pro: "✓",
+  },
+
+  {
+    label: "Cloud Integration",
+    essential: "—",
+    lite: "✓",
+    exp: "✓",
+    pro: "✓",
+  },
+
+];
 /* ─── DETAIL DRAWER ──────────────────────────────────────────────── */
 function DetailDrawer({ product, onClose }) {
   const [tab, setTab] = useState("specs");
@@ -428,45 +609,12 @@ function DetailDrawer({ product, onClose }) {
       <div className="kit-stage">
         <div className="kit-caption">
           {product.short} assembly
-          <span>The kit image drops first. Components then fall into place on the kit.</span>
         </div>
         <div className="kit-board">
           <div className="kit-photo-wrap">
             <img className="kit-photo" src={product.image} alt={product.name} />
           </div>
-          <div className="kit-parts-layer">
-            {animatedParts.map((part, i) => {
-              const positions = [
-                ["8%", "17%"], ["35%", "10%"], ["64%", "16%"],
-                ["14%", "39%"], ["40%", "34%"], ["68%", "38%"],
-                ["22%", "60%"], ["51%", "58%"], ["74%", "61%"],
-                ["10%", "76%"], ["37%", "78%"], ["63%", "76%"],
-                ["80%", "24%"], ["82%", "49%"], ["77%", "78%"],
-              ];
-              const [landX, landY] = positions[i % positions.length];
-              return (
-                <span
-                  className={`kit-chip ${part.type === "controller" ? "" : part.type}`}
-                  key={`${part.type}-${part.label}-${i}`}
-                  style={{
-                    "--land-x": landX,
-                    "--land-y": landY,
-                    "--fall-delay": `${0.9 + i * 0.18}s`,
-                    "--fall-x": `${(i % 3 - 1) * (48 + i * 3)}px`,
-                    "--fall-rot": `${(i % 2 === 0 ? -1 : 1) * (9 + i * 2)}deg`,
-                  }}
-                >
-                  <span className="part-board" />
-                  <span className="part-pin p1" />
-                  <span className="part-pin p2" />
-                  <span className="part-pin p3" />
-                  <span className="part-pin p4" />
-                  <span className={`part-symbol ${part.icon}`} aria-hidden="true" />
-                  <span className="part-label">{part.label}</span>
-                </span>
-              );
-            })}
-          </div>
+    
         </div>
       </div>
       <div className="dd-header">
@@ -550,21 +698,75 @@ function DetailDrawer({ product, onClose }) {
         {tab === "compare" && (
           <div style={{ overflowX: "auto" }}>
             <table className="fct">
-              <thead>
-                <tr>
-                  <th style={{ minWidth: "200px" }}> </th>
-                  <th className="th-lite">IoT Lite Kit<br /><span style={{ fontSize: ".65rem", fontWeight: 400, color: "var(--text-3)" }}>Beginner</span></th>
-                  <th className="th-kit">IoT Experience Kit<br /><span style={{ fontSize: ".65rem", fontWeight: 400, color: "var(--text-3)" }}>Flagship</span></th>
-                  <th className="th-pro">IoT Pro Kit<br /><span style={{ fontSize: ".65rem", fontWeight: 400, color: "var(--text-3)" }}>Advanced</span></th>
-                </tr>
-              </thead>
+<thead>
+  <tr>
+    <th style={{ minWidth: "210px" }}>Feature</th>
+
+    <th className="th-essential">
+      IoT Essential Kit
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹10,000
+      </span>
+    </th>
+
+    <th className="th-lite">
+      IoT Lite Kit
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹15,000
+      </span>
+    </th>
+
+    <th className="th-kit">
+      IoT Experience Kit
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹20,000
+      </span>
+    </th>
+
+    <th className="th-pro">
+      IoT Pro Kit
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹25,000
+      </span>
+    </th>
+  </tr>
+</thead>
               <tbody>
                 {COMPARE_ROWS.map((row, i) => {
-                  if (row.cat) return <tr className="fct-cat" key={i}><td colSpan={4}>{row.label}</td></tr>;
+if (row.cat) return <tr className="fct-cat" key={i}><td colSpan={5}>{row.label}</td></tr>;
                   const cls = (v) => v === "✓" ? "fct-yes" : v === "—" ? "fct-no" : row.priceRow ? "fct-val" : "";
                   return (
                     <tr key={i} className={row.priceRow ? "price-row-fct" : ""}>
                       <td>{row.label}</td>
+                      <td className={cls(row.essential)}>{row.essential}</td>
                       <td className={cls(row.lite)}>{row.lite}</td>
                       <td className={cls(row.exp)}>{row.exp}{row.label === "Best For" && <span className="fct-best" style={{ marginLeft: 6 }}>BEST</span>}</td>
                       <td className={cls(row.pro)}>{row.pro}</td>
@@ -669,7 +871,7 @@ export default function ProductsPage() {
   const [selected, setSelected] = useState(null);
   const [filter, setFilter] = useState("all");
   const filterKitMap = {
-    basic: "basic",
+    essential: "essential",
     beginner: "lite",
     flagship: "experience",
     advanced: "pro",
@@ -683,7 +885,7 @@ export default function ProductsPage() {
   };
 
   const filtered = filter === "all" ? PRODUCTS
-    : filter === "basic" ? PRODUCTS.filter((p) => p.id === "basic")
+    : filter === "essential" ? PRODUCTS.filter((p) => p.id === "essential")
     : filter === "beginner" ? PRODUCTS.filter((p) => p.id === "lite")
     : filter === "flagship" ? PRODUCTS.filter((p) => p.id === "experience")
     : PRODUCTS.filter((p) => p.id === "pro");
@@ -693,7 +895,7 @@ export default function ProductsPage() {
 
   const FILTERS = [
     { id: "all", label: "All Kits" },
-    { id: "basic", label: "Basic" },
+    { id: "essential", label: "Essential" },
     { id: "beginner", label: "Beginner" },
     { id: "flagship", label: "Flagship" },
     { id: "advanced", label: "Advanced" },
@@ -744,28 +946,101 @@ export default function ProductsPage() {
         <p className="section-desc" style={{ marginBottom: "2.5rem" }}>Compare all three kits across controllers, sensors, connectivity, and price.</p>
         <div style={{ overflowX: "auto" }}>
           <table className="fct">
-            <thead>
-              <tr>
-                <th style={{ minWidth: "210px" }}>Feature</th>
-                <th className="th-lite">IoT Lite Kit<br /><span style={{ fontSize: ".65rem", fontWeight: 400, color: "var(--text-3)" }}>₹15,000</span></th>
-                <th className="th-kit">IoT Experience Kit<br /><span style={{ fontSize: ".65rem", fontWeight: 400, color: "var(--text-3)" }}>₹20,000</span></th>
-                <th className="th-pro">IoT Pro Kit<br /><span style={{ fontSize: ".65rem", fontWeight: 400, color: "var(--text-3)" }}>₹25,000</span></th>
-              </tr>
-            </thead>
-            <tbody>
-              {COMPARE_ROWS.map((row, i) => {
-                if (row.cat) return <tr className="fct-cat" key={i}><td colSpan={4}>{row.label}</td></tr>;
-                const cell = (v) => v === "✓" ? <span className="fct-yes">{v}</span> : v === "—" ? <span className="fct-no">{v}</span> : <span className="fct-val">{v}</span>;
-                return (
-                  <tr key={i} className={row.priceRow ? "price-row-fct" : ""}>
-                    <td>{row.label}</td>
-                    <td>{cell(row.lite)}</td>
-                    <td>{cell(row.exp)}{row.label === "Best For" && <span className="fct-best" style={{ marginLeft: 6 }}>BEST</span>}</td>
-                    <td>{cell(row.pro)}</td>
-                  </tr>
-                );
-              })}
-            </tbody>
+<thead>
+  <tr>
+    <th style={{ minWidth: "210px" }}>Feature</th>
+
+    <th className="th-essential">
+      IOT ESSENTIAL KIT
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹10,000
+      </span>
+    </th>
+
+    <th className="th-lite">
+      IOT LITE KIT
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹15,000
+      </span>
+    </th>
+
+    <th className="th-kit">
+      IOT EXPERIENCE KIT
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹20,000
+      </span>
+    </th>
+
+    <th className="th-pro">
+      IOT PRO KIT
+      <br />
+      <span
+        style={{
+          fontSize: ".65rem",
+          fontWeight: 400,
+          color: "var(--text-3)",
+        }}
+      >
+        ₹25,000
+      </span>
+    </th>
+  </tr>
+</thead>
+
+<tbody>
+  {COMPARE_ROWS.map((row, i) => {
+    if (row.section)
+      return (
+        <tr className="fct-cat" key={i}>
+          <td colSpan={5}>{row.section}</td>
+        </tr>
+      );
+
+    const cell = (v) =>
+      v === "✓" ? (
+        <span className="fct-yes">{v}</span>
+      ) : v === "—" ? (
+        <span className="fct-no">{v}</span>
+      ) : (
+        <span className="fct-val">{v}</span>
+      );
+
+    return (
+      <tr key={i}>
+        <td>{row.label}</td>
+
+        <td>{cell(row.essential)}</td>
+
+        <td>{cell(row.lite)}</td>
+
+        <td>{cell(row.exp)}</td>
+
+        <td>{cell(row.pro)}</td>
+      </tr>
+    );
+  })}
+</tbody>
           </table>
         </div>
       </div>
