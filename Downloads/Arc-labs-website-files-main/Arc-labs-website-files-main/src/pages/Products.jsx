@@ -784,7 +784,7 @@ if (row.cat) return <tr className="fct-cat" key={i}><td colSpan={5}>{row.label}<
           <strong>{product.short}</strong> · ₹{product.price.toLocaleString("en-IN")} · Made in India
         </div>
         <div className="dd-cta-btns">
-          <a href="https://wa.me/918699929532" className="btn btn-secondary" target="_blank" rel="noreferrer">WhatsApp</a>
+          <a href="https://wa.me/917815809412" className="btn btn-secondary" target="_blank" rel="noreferrer">WhatsApp</a>
           <button className="btn btn-primary" style={{ background: product.color }} onClick={() => window.location.href = `/checkout?product=${product.id}&price=${product.price}`}>
             Order This Kit &rarr;
           </button>
