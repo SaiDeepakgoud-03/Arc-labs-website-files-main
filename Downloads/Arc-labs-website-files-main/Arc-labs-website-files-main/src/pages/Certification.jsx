@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import "../styles/Certification.css";
 import VerifyPanel from "../components/VerifyPanel";
@@ -6,13 +6,8 @@ import RegisterPanel from "../components/RegisterPanel";
 
 export default function CertificationPage() {
   const [tab, setTab] = useState("verify");
-  const [recentlyVerified, setRecentlyVerified] = useState([]);
 
-  const handleVerified = (cert) => {
-    setRecentlyVerified((prev) =>
-      [cert, ...prev.filter((c) => c.certId !== cert.certId)].slice(0, 5)
-    );
-  };
+  const handleVerified = () => {};
 
   return (
     <>

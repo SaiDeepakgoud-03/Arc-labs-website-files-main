@@ -2,7 +2,6 @@ import {
   getTech,
   getDurationLabel,
   getTrainingHours,
-  formatDate,
 } from "../utils/certificationHelpers.js";
 
 export default function CertificateDisplay({ cert }) {

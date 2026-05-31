@@ -1,15 +1,20 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
+import { DottedSurface } from "../components/ui/dotted-surface";
 
 /* ─── SCOPED STYLES ────────────────────────────────────────────────── */
 const pageStyles = `
 /* Hero */
-.ph-hero{padding:80px 5vw 56px;text-align:center;position:relative;overflow:hidden}
-.ph-hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:800px;height:400px;pointer-events:none;background:radial-gradient(ellipse,rgba(0,212,170,0.05) 0%,rgba(59,130,246,0.03) 45%,transparent 70%)}
-.ph-hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;line-height:1.08;margin-bottom:1rem;position:relative}
+.ph-hero{min-height:440px;padding:108px 5vw 72px;text-align:center;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ph-hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:900px;height:430px;pointer-events:none;background:radial-gradient(ellipse,rgba(0,212,170,0.10) 0%,rgba(59,130,246,0.06) 45%,transparent 70%);z-index:1}
+.product-dotted-surface{position:absolute;inset:-90px 0 -120px;pointer-events:none;z-index:0;opacity:.52}
+.product-dotted-surface canvas{width:100%!important;height:100%!important;display:block}
+.ph-hero > .badge,.ph-hero > h1,.ph-hero > p,.ph-hero-content{position:relative;z-index:2}
+.ph-hero-content{max-width:820px;margin:0 auto}
+.ph-hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.035em;line-height:1.08;margin-bottom:1rem;position:relative;text-shadow:0 18px 55px rgba(0,0,0,.55)}
 .ph-hero h1 em{font-style:normal;color:var(--accent)}
-.ph-hero p{color:var(--text-3);font-size:1rem;font-weight:400;max-width:500px;margin:0 auto 2.2rem;line-height:1.75;position:relative}
+.ph-hero p{color:var(--text-3);font-size:1rem;font-weight:400;max-width:560px;margin:0 auto 0;line-height:1.75;position:relative}
 
 /* Filter bar */
 .filter-bar{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;padding:0 5vw 52px;position:relative;z-index:1}
@@ -160,6 +165,8 @@ const pageStyles = `
 .pcta-btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;position:relative}
 
 @media(max-width:768px){
+  .ph-hero{min-height:390px;padding:92px 5vw 58px}
+  .product-dotted-surface{inset:-60px -30% -110px;opacity:.42}
   .kit-stage{min-height:440px;padding:84px 18px 24px}
   .kit-caption{left:20px;top:22px;right:20px}
   .kit-board{width:100%;min-height:300px}
@@ -576,27 +583,6 @@ function DetailDrawer({ product, onClose }) {
     { id: "compare", label: "Compare All" },
   ];
 
-  const cleanLabel = (value) => value.split(/[—-]/)[0].split("(")[0].trim();
-  const getPartIcon = (label, type) => {
-    const value = label.toLowerCase();
-    if (type === "controller" || value.includes("arduino") || value.includes("esp32") || value.includes("raspberry") || value.includes("stm32")) return "controller";
-    if (value.includes("dht") || value.includes("temp") || value.includes("humidity") || value.includes("bmp")) return "temp";
-    if (value.includes("ultrasonic") || value.includes("distance")) return "distance";
-    if (value.includes("ldr") || value.includes("light")) return "light";
-    if (value.includes("gas") || value.includes("mq")) return "gas";
-    if (value.includes("touch")) return "touch";
-    if (value.includes("ir") || value.includes("obstacle") || value.includes("accelerometer") || value.includes("adxl")) return "motion";
-    if (value.includes("oled") || value.includes("tft") || value.includes("display") || value.includes("segment") || value.includes("rgb") || value.includes("buzzer")) return "display";
-    if (value.includes("relay") || value.includes("servo")) return "relay";
-    return "default";
-  };
-  const animatedParts = [
-    ...product.controllers.slice(0, 3).map((item) => ({ type: "controller", label: cleanLabel(item) })),
-    ...product.sensors.slice(0, 7).map((item) => ({ type: "sensor", label: cleanLabel(item) })),
-    ...product.display.slice(0, 3).map((item) => ({ type: "output", label: cleanLabel(item) })),
-    ...product.actuators.slice(0, 2).map((item) => ({ type: "output", label: cleanLabel(item) })),
-  ].map((part) => ({ ...part, icon: getPartIcon(part.label, part.type) }));
-
   return (
     <div
       className="detail-drawer"
@@ -914,6 +900,7 @@ export default function ProductsPage() {
       <style>{pageStyles}</style>
 
       <div className="ph-hero">
+        <DottedSurface className="product-dotted-surface" />
         <div className="badge" style={{ marginBottom: "1.8rem" }}>
           ARC Labs Hardware · Made in India
         </div>

@@ -20,15 +20,11 @@ import {
   Layers,
   Signal,
   CheckCircle2,
-  ChevronRight,
   ArrowRight,
   PhoneCall,
   Mail,
-  HelpCircle,
-  Workflow,
   Globe,
   Lock,
-  Menu,
   ChevronDown,
   Factory
 } from "lucide-react";
@@ -325,7 +321,6 @@ function LiveProjectDashboard({ project, onClose }) {
 
 export default function IndustrialIoTSolutions() {
   const containerRef = useRef(null);
-  const globeCanvasRef = useRef(null);
 
   // States
   const [activeTab, setActiveTab] = useState("manufacturing");

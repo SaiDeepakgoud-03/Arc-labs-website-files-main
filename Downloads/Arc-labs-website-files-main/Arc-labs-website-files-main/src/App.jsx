@@ -5,6 +5,8 @@ import "./styles/global.css";
 import "./styles/App.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ArcLabsChatBot from "./components/ArcLabsChatBot";
+import { ThemeDock } from "./components/ui/docks";
 
 // Pages — lazy-loaded
 const Home = lazy(() => import("./pages/Home"));
@@ -46,6 +48,8 @@ function Layout({ children }) {
       <Navbar />
       <main style={{ position: "relative", zIndex: 1 }}>{children}</main>
       <Footer />
+      <ThemeDock />
+      <ArcLabsChatBot />
       <a
         href="https://wa.me/918699929532"
         className="wa-float"

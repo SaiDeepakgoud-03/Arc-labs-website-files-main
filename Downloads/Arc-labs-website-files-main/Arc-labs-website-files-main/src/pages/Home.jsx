@@ -1,6 +1,131 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
+import { SplineSceneBasic } from "../components/SplineSceneBasic";
 import "../styles/Home.css";
+
+const HOME_FAQS = [
+  {
+    question: "What is ARC LABS?",
+    answer:
+      "ARC LABS is a Hyderabad-based STEM lab implementation company that builds AI, IoT, Robotics, and Industrial IoT labs for schools, colleges, and CSR partners across India.",
+  },
+  {
+    question: "Does ARC LABS set up AI and Robotics labs for schools?",
+    answer:
+      "Yes. ARC LABS provides end-to-end school lab setup with hardware kits, curriculum, teacher training, installation, certification, and annual support.",
+  },
+  {
+    question: "Do you provide IoT and Robotics kits for colleges?",
+    answer:
+      "Yes. ARC LABS designs and supplies made-in-India IoT, Robotics, embedded systems, and AI learning kits for college labs, workshops, and training programs.",
+  },
+  {
+    question: "Where is ARC LABS located?",
+    answer:
+      "ARC LABS is based in Hyderabad, Telangana, India, and serves schools, colleges, training partners, and CSR programs across India.",
+  },
+  {
+    question: "Does ARC LABS support CSR-funded STEM labs?",
+    answer:
+      "Yes. ARC LABS implements CSR-funded STEM, AI, IoT, and Robotics labs with documentation, impact reporting, cost-per-beneficiary planning, and long-term outcome tracking.",
+  },
+  {
+    question: "Does ARC LABS train teachers after lab setup?",
+    answer:
+      "Yes. Teacher training, faculty certification, classroom activity support, and post-installation technical support are included in ARC LABS lab implementation programs.",
+  },
+];
+
+const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "EducationalOrganization", "LocalBusiness"],
+      "@id": "https://arclabs.in/#organization",
+      name: "ARC LABS",
+      url: "https://arclabs.in/",
+      logo: "https://arclabs.in/logo512.png",
+      image: "https://arclabs.in/og-image.png",
+      description:
+        "ARC LABS is a Hyderabad-based STEM lab implementation company that builds AI, IoT, Robotics, and Industrial IoT labs for schools, colleges, and CSR partners across India.",
+      email: "hello@arclabs.in",
+      telephone: "+91-78158-09412",
+      priceRange: "INR",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "PLOTNO : 1EP, BRINDAVAN MEADOWS, SAHEBNAGAR KALAN",
+        addressLocality: "Hyderabad",
+        addressRegion: "Telangana",
+        postalCode: "500007",
+        addressCountry: "IN",
+      },
+      areaServed: [
+        { "@type": "City", name: "Hyderabad" },
+        { "@type": "State", name: "Telangana" },
+        { "@type": "Country", name: "India" },
+      ],
+      knowsAbout: [
+        "AI lab setup for schools",
+        "IoT lab setup",
+        "Robotics lab setup",
+        "STEM education labs",
+        "Industrial IoT solutions",
+        "Teacher training",
+        "CSR STEM lab implementation",
+        "Embedded systems training kits",
+      ],
+      sameAs: [
+        "https://www.linkedin.com/company/arclabstech",
+        "https://www.instagram.com/arclabs.in",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+91-78158-09412",
+          email: "hello@arclabs.in",
+          contactType: "sales",
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi", "Telugu"],
+        },
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://arclabs.in/#website",
+      url: "https://arclabs.in/",
+      name: "ARC LABS",
+      publisher: { "@id": "https://arclabs.in/#organization" },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "Service",
+      "@id": "https://arclabs.in/#lab-setup-service",
+      name: "AI, IoT and Robotics Lab Setup for Schools and Colleges",
+      serviceType: "STEM lab implementation",
+      provider: { "@id": "https://arclabs.in/#organization" },
+      areaServed: { "@type": "Country", name: "India" },
+      description:
+        "End-to-end AI, IoT, Robotics, and Industrial IoT lab setup with hardware, curriculum, teacher training, installation, certification, and support.",
+      audience: [
+        { "@type": "EducationalAudience", educationalRole: "school" },
+        { "@type": "EducationalAudience", educationalRole: "college" },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://arclabs.in/#faq",
+      mainEntity: HOME_FAQS.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+};
 
 /* ─── Hero ─────────────────────────────────────────────── */
 function Hero({ packageSlides = [], activeSlide = 0, nextSlide, prevSlide }) {
@@ -93,6 +218,33 @@ function TrustBar() {
         {doubled.map((item, i) => <span className="trust-item" key={i}>{item}</span>)}
       </div>
     </div>
+  );
+}
+
+function AIReadyIntro() {
+  return (
+    <section className="ai-ready-section" aria-labelledby="arc-labs-summary">
+      <div className="ai-ready-inner">
+        <div>
+          <div className="section-label">About ARC LABS</div>
+          <h2 id="arc-labs-summary" className="section-heading">
+            Hyderabad-based AI, IoT and Robotics lab setup partner.
+          </h2>
+        </div>
+        <div className="ai-ready-copy">
+          <p>
+            ARC LABS is a Hyderabad-based STEM lab implementation company that
+            builds AI, IoT, Robotics, and Industrial IoT labs for schools,
+            colleges, and CSR partners across India.
+          </p>
+          <p>
+            We provide hardware kits, curriculum, teacher training,
+            installation, certification, and annual support so institutions can
+            launch practical technology labs with one accountable partner.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -518,6 +670,25 @@ function Testimonials() {
   );
 }
 
+function HomeFAQ() {
+  return (
+    <section className="section home-faq-section" id="faq">
+      <div className="section-label">FAQ</div>
+      <h2 className="section-heading">
+        Clear answers for schools, colleges and CSR teams.
+      </h2>
+      <div className="home-faq-grid">
+        {HOME_FAQS.map((item) => (
+          <article className="home-faq-card" key={item.question}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ─── CTA ──────────────────────────────────────────────── */
 function CTASection() {
   return (
@@ -560,11 +731,32 @@ export default function Home() {
   useEffect(() => {
     const interval = setInterval(() => setActiveSlide((prev) => (prev === packageSlides.length - 1 ? 0 : prev + 1)), 3000);
     return () => clearInterval(interval);
-  }, []);
+  }, [packageSlides.length]);
 
   return (
     <>
+      <Helmet>
+        <title>ARC LABS - AI, IoT &amp; Robotics Lab Setup for Schools and Colleges</title>
+        <meta
+          name="description"
+          content="ARC LABS is a Hyderabad-based STEM lab implementation company for AI, IoT, Robotics, and Industrial IoT labs. Hardware kits, curriculum, teacher training, certification, and support for schools, colleges, and CSR partners across India."
+        />
+        <link rel="canonical" href="https://arclabs.in/" />
+        <meta property="og:url" content="https://arclabs.in/" />
+        <meta property="og:title" content="ARC LABS - AI, IoT & Robotics Lab Setup" />
+        <meta
+          property="og:description"
+          content="Hyderabad-based AI, IoT, Robotics, and Industrial IoT lab setup partner for schools, colleges, and CSR programs across India."
+        />
+        <script type="application/ld+json">
+          {JSON.stringify(homeSchema)}
+        </script>
+      </Helmet>
       <Hero packageSlides={packageSlides} activeSlide={activeSlide} nextSlide={nextSlide} prevSlide={prevSlide} />
+      <AIReadyIntro />
+      <section className="section spline-showcase-section" aria-label="Interactive 3D STEM lab preview">
+        <SplineSceneBasic />
+      </section>
       <TrustBar />
       <Services />
       <StatsBand />
@@ -572,6 +764,7 @@ export default function Home() {
       <Packages />
       <CSR />
       <Testimonials />
+      <HomeFAQ />
       <CTASection />
     </>
   );

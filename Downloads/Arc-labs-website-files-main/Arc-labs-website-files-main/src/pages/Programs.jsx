@@ -3,13 +3,18 @@ import { jsPDF } from "jspdf";
 import { collection, addDoc } from "firebase/firestore";
 import { db } from "../firebase";
 import { Helmet } from "react-helmet-async";
+import { InteractiveRobotSpline } from "../components/ui/interactive-3d-robot";
 /* ─── Page-scoped styles (no global overrides) ─── */
 const pageStyles = `
   /* Hero */
   .prog-hero {
-    padding: 80px 5vw 60px;
+    min-height: 720px;
+    padding: 112px 5vw 86px;
     position: relative;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
   }
   .prog-hero::before {
     content: '';
@@ -21,13 +26,75 @@ const pageStyles = `
     height: 500px;
     background: radial-gradient(ellipse, rgba(0,212,170,0.05) 0%, rgba(59,130,246,0.03) 40%, transparent 70%);
     pointer-events: none;
+    z-index: 1;
+  }
+  .prog-robot-bg {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(58vw, 860px);
+    z-index: 0;
+    pointer-events: auto;
+  }
+  .prog-robot-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--bg) 0%, rgba(9,9,11,0.52) 18%, transparent 48%),
+      linear-gradient(180deg, rgba(9,9,11,0.05), rgba(9,9,11,0.26) 76%, var(--bg) 100%);
+  }
+  :root[data-theme="light"] .prog-robot-bg::before {
+    background:
+      linear-gradient(90deg, var(--bg) 0%, rgba(247,250,252,0.44) 18%, transparent 48%),
+      linear-gradient(180deg, rgba(247,250,252,0.02), rgba(247,250,252,0.24) 76%, var(--bg) 100%);
+  }
+  .prog-robot-scene {
+    width: 100%;
+    height: 100%;
+    min-height: 720px;
+    display: block;
+    opacity: 1;
+  }
+  .prog-robot-bg canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+  .robot-spline-loader {
+    width: 100%;
+    height: 100%;
+    min-height: 720px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .robot-spline-loader span {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid rgba(255,255,255,0.18);
+    border-top-color: var(--accent);
+    animation: spin 0.8s linear infinite;
   }
   .prog-hero-inner {
     position: relative;
-    z-index: 1;
-    text-align: center;
-    max-width: 720px;
-    margin: 0 auto;
+    z-index: 2;
+    text-align: left;
+    max-width: 620px;
+    margin: 0;
+    padding: 38px 32px;
+    border-radius: 24px;
+    background: rgba(5,8,18,0.28);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+  }
+  :root[data-theme="light"] .prog-hero-inner {
+    background: rgba(255,255,255,0.36);
+    border-color: rgba(15,23,42,0.08);
   }
   .prog-hero h1 {
     font-size: clamp(2.2rem, 5vw, 3.8rem);
@@ -35,6 +102,7 @@ const pageStyles = `
     letter-spacing: -0.03em;
     margin-bottom: 1.2rem;
     color: var(--text);
+    text-shadow: 0 18px 50px rgba(0,0,0,0.42);
   }
   .prog-hero h1 em {
     font-style: normal;
@@ -45,16 +113,48 @@ const pageStyles = `
     font-size: 1rem;
     font-weight: 400;
     max-width: 500px;
-    margin: 0 auto 2.5rem;
+    margin: 0 0 2.5rem;
     line-height: 1.75;
   }
   .prog-stats-row {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 2.5rem;
     flex-wrap: wrap;
     padding-top: 2rem;
     border-top: 1px solid var(--border);
+  }
+  @media (max-width: 768px) {
+    .prog-hero {
+      min-height: 620px;
+      padding: 96px 5vw 66px;
+      align-items: flex-end;
+    }
+    .prog-robot-bg {
+      width: 100%;
+      inset: 0;
+    }
+    .prog-robot-bg::before {
+      background:
+        linear-gradient(180deg, rgba(9,9,11,0.04), rgba(9,9,11,0.42) 52%, var(--bg) 100%);
+    }
+    .prog-robot-scene,
+    .robot-spline-loader {
+      min-height: 620px;
+      opacity: 0.78;
+    }
+    .prog-hero-inner {
+      text-align: center;
+      padding: 28px 18px;
+      border-radius: 18px;
+    }
+    .prog-hero p {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .prog-stats-row {
+      justify-content: center;
+    }
   }
   .prog-stat { text-align: center; }
   .prog-stat-n {
@@ -2655,7 +2755,6 @@ const DURATION_OPTIONS = [
 ];
 
 const LEAD_EMAIL = "hello@arclabs.in";
-const WHATSAPP_NUMBER = "917815809412";
 const WHATSAPP_DISPLAY = "+91 7815809412";
 
 const getDurationLabel = (duration) =>
@@ -3163,6 +3262,12 @@ export default function ProgramsPage() {
 
       {/* HERO */}
       <div className="prog-hero">
+        <div className="prog-robot-bg" aria-hidden="true">
+          <InteractiveRobotSpline
+            scene="https://prod.spline.design/PyzDhpQ9E5f1E3MT/scene.splinecode"
+            className="prog-robot-scene"
+          />
+        </div>
         <div className="prog-hero-inner">
           <div className="section-label">
             10 Technology Tracks / 3 Workshop Formats
